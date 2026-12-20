@@ -1,6 +1,10 @@
-# Operational KPI & Delivery Analytics Portfolio
+# Operational KPI & Delivery Analytics
 
-A synthetic delivery analytics case study showing how project and operations data can be transformed into an executive view using **Power BI concepts, DAX measures, Excel-ready datasets and a lightweight Streamlit dashboard**.
+I built this delivery analytics model to help managers identify schedule slippage, cost variance, ageing blockers and delivery risk before governance meetings. Structured datasets, DAX measures and a lightweight Streamlit dashboard connect portfolio indicators to the project evidence behind them.
+
+**Ownership:** Sreejith Sivakumar | KPI definition, data model, reporting design and management decision support.
+
+The supplied datasets are synthetic and provide a repeatable baseline for exploring the metrics.
 
 ## Business problem
 
@@ -12,7 +16,7 @@ Raw project trackers usually contain dates, owners, budgets and statuses but do 
 - Is budget consumption aligned with delivery progress?
 - Which items require management action this week?
 
-This project creates a small reporting model to answer those questions.
+The reporting model brings these measures into one view for governance and prioritisation.
 
 ## KPI model
 
@@ -39,13 +43,13 @@ flowchart LR
 
 ## Repository contents
 
-- `data/portfolio_delivery.csv` — synthetic project performance data
-- `data/raid.csv` — synthetic risks/issues/actions/dependencies
-- `data/resources.csv` — synthetic workstream allocation
-- `power-bi/measures.dax` — example DAX measures
-- `app/streamlit_app.py` — lightweight recruiter-viewable dashboard code
-- `docs/data-dictionary.md` — semantic definitions
-- `docs/executive-story.md` — how to present the dashboard in an interview
+- `data/portfolio_delivery.csv`: synthetic project performance data
+- `data/raid.csv`: synthetic risks/issues/actions/dependencies
+- `data/resources.csv`: synthetic workstream allocation
+- `power-bi/measures.dax`: example DAX measures
+- `app/streamlit_app.py`: Streamlit delivery dashboard
+- `docs/data-dictionary.md`: semantic definitions
+- `docs/executive-story.md`: guide to interpreting indicators and presenting management exceptions
 
 ## Run the dashboard
 
@@ -54,6 +58,6 @@ pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
 
-## Business outcome
+## Business value
 
 The value is not the dashboard itself; it is the **decision layer**. The model is designed so a manager can move from portfolio status → exception → underlying project → responsible owner without manually consolidating multiple trackers.
