@@ -1,5 +1,7 @@
 # Operational KPI & Delivery Analytics
 
+![Project overview: Operational KPI & Delivery Analytics](assets/project-banner.svg)
+
 I built this delivery analytics model to help managers identify schedule slippage, cost variance, ageing blockers and delivery risk before governance meetings. Structured datasets, DAX measures and a lightweight Streamlit dashboard connect portfolio indicators to the project evidence behind them.
 
 **Ownership:** Sreejith Sivakumar | KPI definition, data model, reporting design and management decision support.
@@ -51,12 +53,24 @@ flowchart LR
 - `docs/data-dictionary.md`: semantic definitions
 - `docs/executive-story.md`: guide to interpreting indicators and presenting management exceptions
 
+## Filter and calculation controls
+
+The region and workstream filters apply to the project list and linked RAID items. Resource records are at workstream grain and remain whole-workstream totals for workstreams represented in the selection. Zero planned denominators display missing values rather than invalid ratios. See [management review](docs/executive-story.md) for a reproducible synthetic scenario.
+
 ## Run the dashboard
 
 ```bash
 pip install -r requirements.txt
 streamlit run app/streamlit_app.py
 ```
+
+## Validate the calculation and filtering logic
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover the bundled data, a filtered ERP scenario, an empty selection and zero denominators. They do not prove browser or Power BI parity.
 
 ## Business value
 
