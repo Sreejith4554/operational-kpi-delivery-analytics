@@ -75,3 +75,8 @@ The tests cover the bundled data, a filtered ERP scenario, an empty selection an
 ## Business value
 
 The value is not the dashboard itself; it is the **decision layer**. The model is designed so a manager can move from portfolio status → exception → underlying project → responsible owner without manually consolidating multiple trackers.
+
+
+## Portable interactive dashboard
+
+A [standalone HTML management review](demos/portfolio-review.html) is generated from the same Python calculation functions and synthetic data. Download/open the HTML file locally to use region and workstream filtering without running Streamlit or installing a browser application. See [reproducible instructions and acceptance scenarios](docs/portable-dashboard.md). This is not a Power BI Desktop file, and it does not establish DAX runtime parity or live Streamlit verification. Related issue #1.

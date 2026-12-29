@@ -1,8 +1,11 @@
-Milestone Variance Days =
-DATEDIFF(
-    MAX(Portfolio[baseline_finish]),
-    MAX(Portfolio[forecast_finish]),
-    DAY
+// Illustrative Power BI measures. Runtime parity is not established.
+// Model: Portfolio[project_id] (1) -> RAID[project_id] (*), active single direction.
+// Resources stays at workstream grain; use a Workstream dimension, not regional allocation.
+
+Average Forecast Variance Days =
+AVERAGEX(
+    Portfolio,
+    DATEDIFF(Portfolio[baseline_finish], Portfolio[forecast_finish], DAY)
 )
 
 On Time Projects =
@@ -12,13 +15,12 @@ CALCULATE(
 )
 
 On Time Rate =
-DIVIDE([On Time Projects], DISTINCTCOUNT(Portfolio[project_id]), 0)
+DIVIDE([On Time Projects], DISTINCTCOUNT(Portfolio[project_id]))
 
 Budget Variance % =
 DIVIDE(
     SUM(Portfolio[actual_cost]) - SUM(Portfolio[planned_cost]),
-    SUM(Portfolio[planned_cost]),
-    0
+    SUM(Portfolio[planned_cost])
 )
 
 High Risk Open Items =
@@ -32,4 +34,18 @@ Red Projects =
 CALCULATE(
     DISTINCTCOUNT(Portfolio[project_id]),
     Portfolio[rag_status] = "Red"
+)
+
+// With a Region/Portfolio filter, project workstreams determine the scope.
+// The result is the whole-workstream aggregate, not a prorated regional value.
+Selected Workstream Capacity FTE =
+CALCULATE(
+    SUM(Resources[capacity_fte]),
+    TREATAS(VALUES(Portfolio[workstream]), Resources[workstream])
+)
+
+Selected Workstream Demand FTE =
+CALCULATE(
+    SUM(Resources[demand_fte]),
+    TREATAS(VALUES(Portfolio[workstream]), Resources[workstream])
 )
